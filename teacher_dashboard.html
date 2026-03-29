@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="dashboard-header">
+        <div>
+            <h1 class="dashboard-title"><i class="fas fa-chalkboard-teacher"></i> Teacher Dashboard</h1>
+            <p class="dashboard-subtitle">
+                Welcome, {{ session.name }}! 
+                Subject: <strong>{{ session.subject }}</strong>
+            </p>
+        </div>
+        <a href="{{ url_for('teacher_my_responses') }}" class="btn btn-secondary">
+            <i class="fas fa-history"></i> My Responses
+        </a>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <i class="fas fa-question-circle fa-2x" style="color: var(--primary-color);"></i>
+            <h3 class="mt-2">Pending Doubts</h3>
+            <p>Review and respond to student doubts</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-book fa-2x" style="color: var(--secondary-color);"></i>
+            <h3 class="mt-2">{{ session.subject }}</h3>
+            <p>Your subject specialization</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-list"></i> Student Doubts in {{ session.subject }}</h3>
+        </div>
+        
+        {% if doubts %}
+            {% for doubt in doubts %}
+            <div class="doubt-card">
+                <div class="doubt-header">
+                    <div>
+                        <h3 class="doubt-title"><i class="fas fa-graduation-cap"></i> {{ doubt.student_name }}</h3>
+                        <div class="doubt-meta">
+                            <span><i class="fas fa-book"></i> {{ doubt.subject }}</span>
+                            <span><i class="fas fa-building"></i> {{ doubt.branch }}</span>
+                            <span><i class="fas fa-calendar"></i> {{ doubt.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+                            <span><i class="fas fa-comment"></i> {{ doubt.response_count }} Response(s)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="doubt-description">
+                    {{ doubt.description }}
+                </div>
+                
+                {% if doubt.file_path %}
+                <a href="{{ url_for('static', filename='uploads/' + doubt.file_path) }}" target="_blank" class="doubt-file">
+                    <i class="fas fa-paperclip"></i> View Student's Attachment
+                </a>
+                {% endif %}
+                
+                <!-- Previous Responses -->
+                {% if doubt.responses %}
+                <div class="responses-section">
+                    <h4><i class="fas fa-history"></i> Previous Responses</h4>
+                    {% for response in doubt.responses %}
+                    <div class="response-card">
+                        <div class="response-header">
+                            <span class="response-teacher">{{ response.teacher_name }}</span>
+                            <span class="response-date">{{ response.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+                        </div>
+                        <div class="response-description">
+                            {{ response.description }}
+                        </div>
+                        {% if response.file_path %}
+                        <a href="{{ url_for('static', filename='uploads/' + response.file_path) }}" target="_blank" class="doubt-file mt-1">
+                            <i class="fas fa-paperclip"></i> View Attachment
+                        </a>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                <!-- Response Form -->
+                <div class="mt-2">
+                    <button class="btn btn-primary" onclick="toggleResponseForm({{ doubt.id }})">
+                        <i class="fas fa-reply"></i> Add Response
+                    </button>
+                </div>
+                
+                <div id="responseForm{{ doubt.id }}" style="display: none;" class="mt-2">
+                    <form method="POST" action="{{ url_for('teacher_respond', doubt_id=doubt.id) }}" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label class="form-label">Your Response</label>
+                            <textarea name="description" class="form-control" rows="4" placeholder="Write your response..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Attach File (Optional)</label>
+                            <div class="file-upload">
+                                <input type="file" name="file" id="teacherFile{{ doubt.id }}" accept=".txt,.pdf,.png,.jpg,.jpeg,.gif,.doc,.docx">
+                                <label for="teacherFile{{ doubt.id }}" class="file-upload-label">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <span id="teacherFileName{{ doubt.id }}">Choose file</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i> Submit Response
+                            </button>
+                            <button type="button" class="btn btn-danger" onclick="toggleResponseForm({{ doubt.id }})">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="text-center p-3">
+                <i class="fas fa-check-circle fa-3x" style="color: var(--secondary-color);"></i>
+                <h3 class="mt-2">All Caught Up!</h3>
+                <p>No pending doubts in your subject area.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+function toggleResponseForm(doubtId) {
+    var form = document.getElementById('responseForm' + doubtId);
+    if (form.style.display === 'none') {
+        form.style.display = 'block';
+    } else {
+        form.style.display = 'none';
+    }
+}
+
+// Handle file name display
+document.querySelectorAll('[id^="teacherFile"]').forEach(function(input) {
+    input.addEventListener('change', function(e) {
+        var doubtId = this.id.replace('teacherFile', '');
+        var fileName = e.target.files[0]?.name || 'Choose file';
+        document.getElementById('teacherFileName' + doubtId).textContent = fileName;
+    });
+});
+</script>
+{% endblock %}

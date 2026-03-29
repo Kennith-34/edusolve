@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1><i class="fas fa-graduation-cap"></i> Welcome to CloudEduSolve</h1>
+        <p>Cloud-Based Multi-Teacher Doubt Solver Platform</p>
+        <p>Connect with expert teachers, clear your doubts, and excel in your studies.</p>
+        <div class="flex gap-2 justify-center mt-3">
+            <a href="{{ url_for('login') }}" class="btn btn-primary">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+            <a href="{{ url_for('register') }}" class="btn btn-secondary">
+                <i class="fas fa-user-plus"></i> Register
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="container">
+    <h2 class="text-center mb-3">Why Choose CloudEduSolve?</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <i class="fas fa-users fa-3x" style="color: var(--primary-color); margin-bottom: 1rem;"></i>
+            <h3>Multi-Teacher Support</h3>
+            <p>Get answers from multiple expert teachers for every doubt</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-file-upload fa-3x" style="color: var(--secondary-color); margin-bottom: 1rem;"></i>
+            <h3>Rich Media Support</h3>
+            <p>Upload images, documents, and files with your doubts</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-clock fa-3x" style="color: var(--accent-color); margin-bottom: 1rem;"></i>
+            <h3>Quick Response</h3>
+            <p>Get timely responses from qualified teachers</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-shield-alt fa-3x" style="color: #f39c12; margin-bottom: 1rem;"></i>
+            <h3>Secure Platform</h3>
+            <p>Your data is safe and accessible only to you</p>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="card mt-3">
+        <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-question-circle"></i> How It Works</h3>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+            <div style="flex: 1; min-width: 250px;">
+                <h4><i class="fas fa-user-graduate"></i> For Students</h4>
+                <ol style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li>Register and create your account</li>
+                    <li>Select your subject and describe your doubt</li>
+                    <li>Upload supporting files if needed</li>
+                    <li>Receive responses from multiple teachers</li>
+                    <li>View and track all your doubts</li>
+                </ol>
+            </div>
+            <div style="flex: 1; min-width: 250px;">
+                <h4><i class="fas fa-chalkboard-teacher"></i> For Teachers</h4>
+                <ol style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li>Register with your subject expertise</li>
+                    <li>View doubts in your subject area</li>
+                    <li>Provide detailed responses</li>
+                    <li>Upload teaching materials if needed</li>
+                    <li>Help students succeed</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="dashboard-header">
+        <div>
+            <h1 class="dashboard-title"><i class="fas fa-list"></i> My Doubts</h1>
+            <p class="dashboard-subtitle">View all your submitted doubts and their responses.</p>
+        </div>
+        <a href="{{ url_for('student_dashboard') }}" class="btn btn-secondary">
+            <i class="fas fa-plus"></i> Submit New Doubt
+        </a>
+    </div>
+
+    {% if doubts %}
+        {% for doubt in doubts %}
+        <div class="doubt-card">
+            <div class="doubt-header">
+                <div>
+                    <h3 class="doubt-title"><i class="fas fa-question-circle"></i> {{ doubt.subject }}</h3>
+                    <div class="doubt-meta">
+                        <span><i class="fas fa-calendar"></i> {{ doubt.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+                        <span><i class="fas fa-tag"></i> {{ doubt.branch }}</span>
+                        <span><i class="fas fa-comment"></i> {{ doubt.response_count }} Response(s)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="doubt-description">
+                {{ doubt.description }}
+            </div>
+            
+            {% if doubt.file_path %}
+            <a href="{{ url_for('static', filename='uploads/' + doubt.file_path) }}" target="_blank" class="doubt-file">
+                <i class="fas fa-paperclip"></i> View Attached File
+            </a>
+            {% endif %}
+            
+            <!-- Responses Section -->
+            {% if doubt.responses %}
+            <div class="responses-section">
+                <h4><i class="fas fa-reply-all"></i> Responses from Teachers</h4>
+                {% for response in doubt.responses %}
+                <div class="response-card">
+                    <div class="response-header">
+                        <span class="response-teacher">
+                            <i class="fas fa-chalkboard-teacher"></i> {{ response.teacher_name }}
+                        </span>
+                        <span class="response-date">{{ response.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+                    </div>
+                    <div class="response-description">
+                        {{ response.description }}
+                    </div>
+                    {% if response.file_path %}
+                    <a href="{{ url_for('static', filename='uploads/' + response.file_path) }}" target="_blank" class="doubt-file mt-1">
+                        <i class="fas fa-paperclip"></i> View Teacher's Attachment
+                    </a>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="card">
+            <div class="text-center p-3">
+                <i class="fas fa-inbox fa-3x" style="color: var(--text-secondary);"></i>
+                <h3 class="mt-2">No Doubts Yet</h3>
+                <p>You haven't submitted any doubts yet.</p>
+                <a href="{{ url_for('student_dashboard') }}" class="btn btn-primary mt-2">
+                    <i class="fas fa-plus"></i> Submit Your First Doubt
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

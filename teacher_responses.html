@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="dashboard-header">
+        <div>
+            <h1 class="dashboard-title"><i class="fas fa-history"></i> My Responses</h1>
+            <p class="dashboard-subtitle">View all your submitted responses to student doubts.</p>
+        </div>
+        <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+    {% if responses %}
+        {% for response in responses %}
+        <div class="doubt-card">
+            <div class="doubt-header">
+                <div>
+                    <h3 class="doubt-title"><i class="fas fa-question-circle"></i> Doubt in {{ response.subject }}</h3>
+                    <div class="doubt-meta">
+                        <span><i class="fas fa-calendar"></i> {{ response.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="doubt-description">
+                <strong>Original Doubt:</strong><br>
+                {{ response.doubt_description }}
+            </div>
+            
+            <div class="response-card mt-2">
+                <div class="response-header">
+                    <span class="response-teacher">
+                        <i class="fas fa-chalkboard-teacher"></i> Your Response
+                    </span>
+                    <span class="response-date">{{ response.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+                </div>
+                <div class="response-description">
+                    {{ response.description }}
+                </div>
+                {% if response.file_path %}
+                <a href="{{ url_for('static', filename='uploads/' + response.file_path) }}" target="_blank" class="doubt-file mt-1">
+                    <i class="fas fa-paperclip"></i> View Attached File
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="card">
+            <div class="text-center p-3">
+                <i class="fas fa-inbox fa-3x" style="color: var(--text-secondary);"></i>
+                <h3 class="mt-2">No Responses Yet</h3>
+                <p>You haven't responded to any doubts yet.</p>
+                <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-primary mt-2">
+                    <i class="fas fa-list"></i> View Pending Doubts
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

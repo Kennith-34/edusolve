@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="dashboard-header">
+        <div>
+            <h1 class="dashboard-title"><i class="fas fa-user-graduate"></i> Student Dashboard</h1>
+            <p class="dashboard-subtitle">Welcome, {{ session.name }}! Submit your doubts and get answers from expert teachers.</p>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <i class="fas fa-plus-circle fa-2x" style="color: var(--primary-color);"></i>
+            <div class="mt-2">
+                <a href="#submitDoubt" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Submit New Doubt
+                </a>
+            </div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-list fa-2x" style="color: var(--secondary-color);"></i>
+            <div class="mt-2">
+                <a href="{{ url_for('student_my_doubts') }}" class="btn btn-secondary">
+                    <i class="fas fa-eye"></i> View My Doubts
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submit Doubt Form -->
+    <div class="card" id="submitDoubt">
+        <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-question-circle"></i> Submit a New Doubt</h3>
+        </div>
+        
+        <form method="POST" action="{{ url_for('submit_doubt') }}" enctype="multipart/form-data">
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-book"></i> Subject</label>
+                <select name="subject" class="form-select" required>
+                    <option value="">Select a Subject</option>
+                    {% for subject in subjects %}
+                    <option value="{{ subject.subject }}">{{ subject.subject }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-align-left"></i> Question Description</label>
+                <textarea name="description" class="form-control" rows="5" placeholder="Describe your doubt in detail..." required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-paperclip"></i> Attach File (Optional)</label>
+                <div class="file-upload">
+                    <input type="file" name="file" id="fileUpload" accept=".txt,.pdf,.png,.jpg,.jpeg,.gif,.doc,.docx">
+                    <label for="fileUpload" class="file-upload-label">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span id="fileName">Choose file or drag and drop</span>
+                    </label>
+                </div>
+                <small style="color: var(--text-secondary);">Supported: TXT, PDF, PNG, JPG, GIF, DOC, DOCX (Max 16MB)</small>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Submit Doubt
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Recent Doubts Preview -->
+    <div class="card mt-3">
+        <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-history"></i> Quick Actions</h3>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+            <a href="{{ url_for('student_my_doubts') }}" class="btn btn-outline">
+                <i class="fas fa-list"></i> View All My Doubts
+            </a>
+            <a href="{{ url_for('logout') }}" class="btn btn-danger">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('fileUpload').addEventListener('change', function(e) {
+    var fileName = e.target.files[0]?.name || 'Choose file or drag and drop';
+    document.getElementById('fileName').textContent = fileName;
+});
+</script>
+{% endblock %}
